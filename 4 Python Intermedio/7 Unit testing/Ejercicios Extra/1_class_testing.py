@@ -12,10 +12,10 @@ def add_two_number(a,b):
 
 
 def average_list_of_numbers(list_of_numbers):
-    if len(list_of_numbers) > 0:
-        return sum(list_of_numbers)/len(list_of_numbers)
     if sum(list_of_numbers) == 0:
         return False
+    if len(list_of_numbers) > 0:
+        return sum(list_of_numbers)/len(list_of_numbers)
     return False
 
 
@@ -37,6 +37,7 @@ class TestNumberMethods(unittest.TestCase):
             self.assertEqual(average_list_of_numbers([10,8,7,9]), 8.5)
             self.assertFalse(average_list_of_numbers([-5,5]))
             self.assertFalse(average_list_of_numbers([]))
+            self.assertFalse(average_list_of_numbers([0]))
 
 if __name__ == '__main__':
     unittest.main()
